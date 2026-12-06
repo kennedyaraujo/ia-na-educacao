@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inteligência Artificial e Gestão da Sala de Aula · IFC</title>
+<meta name="description" content="Cartilha do Instituto Federal Catarinense: Inteligência Artificial e Gestão da Sala de Aula — Estratégias para a Prática Docente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#2F9E41;
+    --verde-escuro:#0F5A2B;
+    --verde-claro:#E7F4E9;
+    --verde-medio:#CFE8D3;
+    --vermelho:#CD191E;
+    --texto:#1F2A22;
+    --texto-suave:#55615A;
+    --fundo:#FFFFFF;
+    --fundo-alt:#F5F8F5;
+    --borda:#DDE6DF;
+    --raio:14px;
+    --largura:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.65;font-size:17px}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--verde-escuro)}
+  .container{max-width:var(--largura);margin:0 auto;padding:0 24px}
+  h1,h2,h3{line-height:1.2;color:var(--verde-escuro);margin:0 0 .5em}
+  h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800}
+  h3{font-size:1.15rem;font-weight:700}
+  p{margin:0 0 1em}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--verde);margin-bottom:12px}
+  .eyebrow::before{content:"";width:28px;height:3px;background:var(--vermelho);border-radius:2px}
+  .lead{font-size:1.1rem;color:var(--texto-suave);max-width:760px}
+
+  /* Barra superior */
+  .gov-bar{background:var(--verde-escuro);color:#fff;font-size:.8rem}
+  .gov-bar .container{display:flex;justify-content:space-between;gap:16px;padding-top:6px;padding-bottom:6px}
+  .gov-bar a{color:#fff;text-decoration:none;opacity:.9}
+  header.site{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--borda);box-shadow:0 2px 10px rgba(15,90,43,.05)}
+  header.site .container{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+  .logo img{height:50px;width:auto;mix-blend-mode:multiply}
+  nav.menu{display:flex;gap:4px;align-items:center}
+  nav.menu a{text-decoration:none;color:var(--texto);font-weight:600;font-size:.92rem;padding:8px 12px;border-radius:8px}
+  nav.menu a:hover{background:var(--verde-claro);color:var(--verde-escuro)}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;border-radius:10px;padding:13px 22px;font-size:1rem;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s,background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primario{background:var(--verde);color:#fff;box-shadow:0 6px 16px rgba(47,158,65,.3)}
+  .btn-primario:hover{background:#278a37}
+  .btn-secundario{background:#fff;color:var(--verde-escuro);border-color:var(--verde)}
+  .btn-secundario:hover{background:var(--verde-claro)}
+  nav.menu .btn{padding:9px 16px;font-size:.9rem;color:#fff}
+  nav.menu .btn:hover{background:#278a37;color:#fff}
+  .menu-toggle{display:none;background:none;border:0;font-size:1.6rem;color:var(--verde-escuro);cursor:pointer}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,var(--fundo-alt) 100%);padding:72px 0 88px}
+  .hero .container{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:1}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.15em}
+  .hero h1 span{color:var(--verde);display:block}
+  .hero .subtitulo{font-size:clamp(1.2rem,2.2vw,1.55rem);color:var(--texto);font-weight:600;margin:18px 0 22px;padding-top:16px;position:relative}
+  .hero .subtitulo::before{content:"";position:absolute;top:0;left:0;width:56px;height:3px;background:var(--vermelho);border-radius:2px}
+  .hero .acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;color:var(--texto-suave);font-size:.9rem}
+  .hero .meta strong{display:block;color:var(--verde-escuro);font-size:1.3rem}
+  .capa{position:relative;justify-self:center;max-width:380px}
+  .capa img{border-radius:12px;box-shadow:0 24px 50px rgba(15,90,43,.22),0 4px 12px rgba(0,0,0,.08);transform:rotate(1.5deg)}
+  .quadrados{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .quadrados span{position:absolute;border-radius:16px;background:var(--verde-medio);opacity:.55}
+  .quadrados .c{border-radius:50%;background:#F6C1C2;opacity:.7}
+
+  section{padding:88px 0}
+  section.alt{background:var(--fundo-alt)}
+
+  /* Apresentação */
+  .apresentacao{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .destaque{background:var(--verde-escuro);color:#fff;border-radius:var(--raio);padding:34px;position:relative;overflow:hidden}
+  .destaque h3{color:#fff;font-size:1.3rem}
+  .destaque ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+  .destaque li{display:flex;gap:12px;align-items:flex-start}
+  .destaque li::before{content:"";flex:0 0 12px;height:12px;margin-top:7px;border-radius:3px;background:var(--verde)}
+  .destaque::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--vermelho);opacity:.9}
+
+  /* Sumário */
+  .grade{display:grid;gap:20px}
+  .grade-3{grid-template-columns:repeat(3,1fr)}
+  .grade-2{grid-template-columns:repeat(2,1fr)}
+  .grade-4{grid-template-columns:repeat(4,1fr)}
+  .card{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:26px;transition:box-shadow .2s,transform .2s,border-color .2s}
+  a.card{text-decoration:none;color:inherit;display:block}
+  a.card:hover{box-shadow:0 12px 28px rgba(15,90,43,.1);transform:translateY(-3px);border-color:var(--verde)}
+  .card .num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--verde);color:#fff;font-weight:800;font-size:1.1rem;margin-bottom:14px}
+  .card:nth-child(3n+2) .num{background:var(--verde-escuro)}
+  .card p{color:var(--texto-suave);font-size:.95rem;margin:0}
+  .card .pag{display:block;margin-top:12px;font-size:.8rem;font-weight:700;color:var(--verde)}
+
+  /* Componentes do prompt */
+  .componentes .card{border-top:4px solid var(--verde)}
+  .componentes .card:nth-child(2){border-top-color:var(--verde-escuro)}
+  .componentes .card:nth-child(3){border-top-color:var(--vermelho)}
+  .componentes .card:nth-child(4){border-top-color:#7BC386}
+  .componentes .card small{display:block;text-transform:uppercase;font-weight:700;letter-spacing:.08em;font-size:.72rem;color:var(--texto-suave);margin-bottom:6px}
+  .exemplo{margin-top:32px;background:#fff;border-left:5px solid var(--verde);border-radius:0 var(--raio) var(--raio) 0;padding:22px 26px;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+  .exemplo .rotulo{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--verde);margin-bottom:8px}
+  .exemplo p{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:.95rem;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .chip{background:#fff;border:1px solid var(--borda);border-radius:999px;padding:8px 16px;font-size:.9rem}
+  .chip b{color:var(--verde-escuro)}
+
+  /* Diretrizes */
+  .diretriz{display:flex;gap:18px}
+  .diretriz .icone{flex:0 0 52px;height:52px;border-radius:12px;background:var(--verde-claro);display:grid;place-items:center;color:var(--verde-escuro)}
+  .diretriz .icone svg{width:26px;height:26px}
+  .pilares{counter-reset:p;margin-top:48px}
+  .pilar{position:relative;padding:26px 24px 24px;background:#fff;border-radius:var(--raio);border:1px solid var(--borda)}
+  .pilar::before{counter-increment:p;content:counter(p);position:absolute;top:-16px;left:24px;width:34px;height:34px;border-radius:50%;background:var(--vermelho);color:#fff;font-weight:800;display:grid;place-items:center}
+  .pilar h3{margin-top:6px;font-size:1.02rem}
+  .pilar p{font-size:.92rem;color:var(--texto-suave);margin:0}
+
+  /* Avaliação */
+  .linha-tempo{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;margin-top:36px}
+  .etapa{padding:0 22px 0 0;position:relative}
+  .etapa .marca{height:6px;background:var(--verde);border-radius:3px;margin-bottom:22px;position:relative}
+  .etapa:nth-child(2) .marca{background:var(--verde-escuro)}
+  .etapa:nth-child(3) .marca{background:var(--vermelho)}
+  .etapa .marca::after{content:"";position:absolute;left:0;top:-7px;width:20px;height:20px;border-radius:50%;background:inherit;border:4px solid #fff;box-shadow:0 0 0 1px var(--borda)}
+  .etapa .quando{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--texto-suave)}
+  .etapa ul{padding-left:18px;margin:10px 0 0;color:var(--texto-suave);font-size:.93rem}
+
+  /* Biblioteca de prompts */
+  .filtros{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 26px}
+  .filtro{font-family:inherit;font-size:.9rem;font-weight:600;padding:9px 18px;border-radius:999px;border:1.5px solid var(--borda);background:#fff;color:var(--texto);cursor:pointer}
+  .filtro:hover{border-color:var(--verde)}
+  .filtro[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+  .prompts{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .prompt{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);display:flex;flex-direction:column;overflow:hidden}
+  .prompt[hidden]{display:none}
+  .prompt header{padding:20px 22px 12px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .prompt header h3{margin:0;font-size:1.05rem}
+  .prompt .tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--verde);display:block;margin-bottom:4px}
+  .prompt .descricao{padding:0 22px;color:var(--texto-suave);font-size:.92rem;margin:0 0 12px}
+  .prompt pre{margin:0 22px 22px;background:#0F2E1A;color:#E3F2E6;border-radius:10px;padding:18px;font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:.82rem;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto;flex:1}
+  .prompt pre .ph{color:#9BE0A6;font-weight:600}
+  .copiar{flex:0 0 auto;font-family:inherit;font-size:.82rem;font-weight:700;border:1.5px solid var(--verde);background:#fff;color:var(--verde-escuro);border-radius:8px;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .copiar:hover{background:var(--verde-claro)}
+  .copiar.ok{background:var(--verde);color:#fff}
+  .aviso{display:flex;gap:12px;align-items:flex-start;background:#FDECEC;border:1px solid #F3C2C3;color:#7A1013;border-radius:12px;padding:14px 18px;font-size:.92rem;margin-top:8px}
+  .aviso b{color:var(--vermelho)}
+
+  /* Uso responsável */
+  .checklist{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .checklist li{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:16px 18px 16px 56px;position:relative}
+  .checklist li::before{content:"";position:absolute;left:18px;top:18px;width:22px;height:22px;border-radius:6px;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat}
+  .duas-colunas{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  blockquote{margin:0;padding:30px 32px;background:var(--verde-claro);border-radius:var(--raio);border-left:6px solid var(--verde);font-size:1.12rem;color:var(--verde-escuro)}
+  blockquote footer{margin-top:14px;font-size:.88rem;color:var(--texto-suave)}
+
+  /* Ferramentas */
+  .ferramenta{display:flex;flex-direction:column;gap:6px}
+  .ferramenta .tipo{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--vermelho)}
+
+  /* Download */
+  .download{background:var(--verde-escuro);color:#fff;border-radius:22px;padding:56px;display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;position:relative;overflow:hidden}
+  .download h2{color:#fff}
+  .download p{color:#D6EAD9}
+  .download img{width:200px;border-radius:8px;box-shadow:0 16px 36px rgba(0,0,0,.35);position:relative;z-index:1}
+  .download .btn-primario{box-shadow:none}
+  .download .btn-secundario{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+  .download .btn-secundario:hover{background:rgba(255,255,255,.1)}
+  .download::before{content:"";position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;border-radius:40px;background:var(--verde);opacity:.35;transform:rotate(12deg)}
+  .download::after{content:"";position:absolute;right:120px;top:-40px;width:90px;height:90px;border-radius:50%;background:var(--vermelho);opacity:.85}
+  .download > div{position:relative;z-index:1}
+
+  /* Autores */
+  .autores{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .autor{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:6px 16px 6px 6px;font-weight:600;font-size:.92rem}
+  .autor .ini{width:34px;height:34px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+  .autor:nth-child(3n+2) .ini{background:var(--verde-escuro)}
+  .autor:nth-child(3n) .ini{background:var(--vermelho)}
+
+  footer.site{background:#0B3D1D;color:#CFE3D3;padding:44px 0 30px;font-size:.9rem}
+  footer.site .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+  footer.site a{color:#fff}
+  .faixa{height:6px;background:linear-gradient(90deg,var(--verde) 0 70%,var(--verde-escuro) 70% 90%,var(--vermelho) 90%)}
+
+  @media (max-width: 960px){
+    .hero .container,.apresentacao,.duas-colunas,.download{grid-template-columns:1fr}
+    .capa{max-width:300px;order:-1}
+    .grade-3,.grade-4{grid-template-columns:repeat(2,1fr)}
+    .prompts{grid-template-columns:1fr}
+    .linha-tempo{grid-template-columns:1fr;gap:28px}
+    .download{padding:36px}
+    .download img{width:150px}
+    nav.menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 24px 20px;border-bottom:1px solid var(--borda)}
+    nav.menu.aberto{display:flex}
+    .menu-toggle{display:block}
+  }
+  @media (max-width: 600px){
+    body{font-size:16px}
+    section{padding:64px 0}
+    .grade-3,.grade-4,.grade-2{grid-template-columns:1fr}
+    .gov-bar .container span:last-child{display:none}
+    .logo img{height:42px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="gov-bar"><div class="container"><span>Instituto Federal Catarinense</span><span>Material educacional · 2026</span></div></div>
+
+<header class="site">
+  <div class="container">
+    <a class="logo" href="#inicio" aria-label="Instituto Federal Catarinense — início"><img src="img/logo-ifc.png" alt="Instituto Federal Catarinense"></a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav class="menu" id="menu">
+      <a href="#sobre">Sobre</a>
+      <a href="#sumario">Sumário</a>
+      <a href="#prompts">O que é prompt</a>
+      <a href="#biblioteca">Prompts prontos</a>
+      <a href="#uso-responsavel">Uso responsável</a>
+      <a class="btn btn-primario" href="cartilha-ia-pratica-docente.pdf" download>Baixar cartilha</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- HERO -->
+<section class="hero" style="padding-top:72px">
+  <div class="quadrados" aria-hidden="true">
+    <span style="width:120px;height:120px;right:4%;top:40px"></span>
+    <span style="width:90px;height:90px;right:13%;top:64px;opacity:.35"></span>
+    <span style="width:90px;height:90px;right:4%;top:180px;opacity:.35"></span>
+    <span class="c" style="width:70px;height:70px;right:16%;top:-20px"></span>
+    <span style="width:60px;height:60px;left:-20px;bottom:40px;opacity:.4"></span>
+  </div>
+  <div class="container">
+    <div>
+      <div class="eyebrow">Cartilha · Formação docente</div>
+      <h1>Inteligência Artificial <span>e Gestão da Sala de Aula</span></h1>
+      <p class="subtitulo">Estratégias para a Prática Docente</p>
+      <p class="lead">Um guia prático e acessível para professores que desejam usar plataformas de IA Generativa no planejamento, na elaboração de avaliações, na correção e na criação de materiais didáticos — com ética, supervisão humana e responsabilidade.</p>
+      <div class="acoes">
+        <a class="btn btn-primario" href="cartilha-ia-pratica-docente.pdf" download>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+          Baixar PDF gratuito
+        </a>
+        <a class="btn btn-secundario" href="cartilha-ia-pratica-docente.pdf" target="_blank" rel="noopener">Ler online</a>
+      </div>
+      <div class="meta">
+        <div><strong>40</strong>páginas</div>
+        <div><strong>6</strong>capítulos</div>
+        <div><strong>+10</strong>prompts prontos</div>
+        <div><strong>7</strong>autores</div>
+      </div>
+    </div>
+    <div class="capa">
+      <img src="img/capa.jpg" alt="Capa da cartilha Inteligência Artificial e Gestão da Sala de Aula: Estratégias para a Prática Docente" width="1053" height="1494">
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container apresentacao">
+    <div>
+      <div class="eyebrow">Apresentação</div>
+      <h2>A IA como aliada do professor</h2>
+      <p>As plataformas de Inteligência Artificial Generativa (IAG) já fazem parte do cotidiano e vêm transformando a forma como interagimos com as Tecnologias de Informação e Comunicação, com impacto especial na Educação. Seu uso pode ampliar as possibilidades de aprendizagem, favorecer a inclusão e contribuir para a gestão da sala de aula.</p>
+      <p>Ao automatizar tarefas e agilizar a criação e adaptação de materiais, avaliações e atividades, a IA reduz o tempo dedicado a processos operacionais — para que o professor concentre seus esforços no essencial: <strong>mediar a aprendizagem e desenvolver experiências pedagógicas significativas e inclusivas.</strong></p>
+      <p>Ao mesmo tempo, seu uso exige atenção a questões éticas, pedagógicas e sociais, como privacidade, transparência, equidade e supervisão humana.</p>
+    </div>
+    <aside class="destaque">
+      <h3>Para quem é este material?</h3>
+      <p style="color:#D6EAD9;margin:0">Atividades pensadas para incorporar a IA à rotina educacional de maneira simples e responsável, <strong style="color:#fff">sem exigir conhecimentos avançados de tecnologia ou programação.</strong></p>
+      <ul>
+        <li>Professores de diferentes áreas e níveis de ensino</li>
+        <li>Estudantes de licenciatura</li>
+        <li>Demais profissionais da Educação</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- SUMÁRIO -->
+<section id="sumario" class="alt">
+  <div class="container">
+    <div class="eyebrow">Sumário</div>
+    <h2>O que você encontra na cartilha</h2>
+    <p class="lead">Seis capítulos que vão dos fundamentos da IA Generativa até exemplos de prompts para avaliações, planos de aula e ferramentas anti-plágio.</p>
+    <div class="grade grade-3" style="margin-top:34px">
+      <a class="card" href="#prompts"><span class="num">1</span><h3>IA: conceitos e fundamentos</h3><p>O que é Inteligência Artificial Generativa e como estruturar bons prompts.</p><span class="pag">p. 4</span></a>
+      <a class="card" href="#educacao"><span class="num">2</span><h3>IA na Educação</h3><p>Diretrizes do CNE, gestão da sala de aula e planejamento do professor.</p><span class="pag">p. 7</span></a>
+      <a class="card" href="#avaliacao"><span class="num">3</span><h3>Estratégias e práticas com IA</h3><p>Avaliação para a aprendizagem, elaboração de provas, correção e atividades diversas.</p><span class="pag">p. 13</span></a>
+      <a class="card" href="#biblioteca"><span class="num">4</span><h3>Documentos formais</h3><p>Prompts para gerar planos de aula e planos de ensino a partir dos seus materiais.</p><span class="pag">p. 28</span></a>
+      <a class="card" href="#antiplagio"><span class="num">5</span><h3>Ferramentas anti-plágio</h3><p>Verificadores online e locais, e o uso responsável da IA na avaliação.</p><span class="pag">p. 31</span></a>
+      <a class="card" href="#consideracoes"><span class="num">6</span><h3>Considerações finais</h3><p>Pensar <em>sobre</em> a IA e <em>com</em> a IA no contexto da práxis docente.</p><span class="pag">p. 36</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROMPTS: FUNDAMENTOS -->
+<section id="prompts">
+  <div class="container">
+    <div class="eyebrow">Capítulo 1 · Fundamentos</div>
+    <h2>Mas, e o que são prompts?</h2>
+    <p class="lead">IA Generativa é um conjunto de ferramentas que produz textos, imagens, áudios, vídeos e aplicações a partir de uma instrução escrita pelo usuário — o <strong>prompt</strong>. É ele que determina a qualidade, a estrutura e a adequação da resposta. Quanto melhor endereçamos a tarefa, maior a chance de uma resposta satisfatória.</p>
+
+    <h3 style="margin-top:36px">Os quatro componentes de um prompt</h3>
+    <div class="grade grade-4 componentes" style="margin-top:16px">
+      <div class="card"><small>Componente</small><h3>Instrução</h3><p>Crie 10 questões de múltipla escolha com 4 alternativas.</p></div>
+      <div class="card"><small>Componente</small><h3>Contexto</h3><p>Série, disciplina, BNCC, nível da turma, bimestre.</p></div>
+      <div class="card"><small>Componente</small><h3>Dados de entrada</h3><p>O PDF da apostila, o texto-base, o plano de ensino anexado.</p></div>
+      <div class="card"><small>Componente</small><h3>Indicador de saída</h3><p>Formato Markdown, gabarito ao final no padrão 1:A, 2:B…</p></div>
+    </div>
+
+    <div class="exemplo">
+      <div class="rotulo">Exemplo combinando os componentes</div>
+      <p>Com base no texto anexado sobre redes de computadores, elabore 10 questões de múltipla escolha para uma turma do ensino superior. Cada questão deve apresentar quatro alternativas, sendo apenas uma correta. Utilize nível intermediário de dificuldade e apresente o gabarito ao final.</p>
+    </div>
+
+    <h3 style="margin-top:40px">Estratégias para construir prompts</h3>
+    <div class="chips">
+      <span class="chip"><b>RTF</b> — Papel, Tarefa e Formato</span>
+      <span class="chip"><b>CTF</b> — Contexto, Tarefa e Formato</span>
+      <span class="chip"><b>PECRA</b> — Propósito, Expectativa, Contexto, Pedido e Ação</span>
+      <span class="chip"><b>4Is</b> — Intenção, Instrução, Informação e Interação</span>
+    </div>
+    <p style="margin-top:22px;color:var(--texto-suave);font-size:.95rem">Plataformas como ChatGPT, Gemini, Claude, Grok, Copilot e DeepSeek são parecidas na interação, mas uma mesma tarefa pode gerar resultados diferentes em cada uma — isso é normal, e não uma falha do sistema.</p>
+  </div>
+</section>
+
+<!-- EDUCAÇÃO -->
+<section id="educacao" class="alt">
+  <div class="container">
+    <div class="eyebrow">Capítulo 2 · IA na Educação</div>
+    <h2>Diretrizes para o trabalho docente com IA</h2>
+    <p class="lead">As Diretrizes Orientadoras da Utilização da IA na Educação Brasileira (CNE, 2026) reforçam que a IA deve atuar como recurso de apoio à mediação pedagógica, cabendo ao professor a condução ética e intencional do processo educativo.</p>
+
+    <div class="grade grade-3" style="margin-top:34px">
+      <div class="card diretriz">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
+        <div><h3>Apoio, nunca substituição</h3><p>É vedada a substituição do professor e decisões exclusivamente automatizadas com impacto na trajetória do estudante, como notas, aprovação ou desligamento.</p></div>
+      </div>
+      <div class="card diretriz">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/></svg></div>
+        <div><h3>Atenção aos vieses</h3><p>Algoritmos podem reproduzir desigualdades. Cabe ao docente analisar o que é gerado para que preconceitos não sejam disseminados em sala de aula.</p></div>
+      </div>
+      <div class="card diretriz">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <div><h3>Proteção de dados (LGPD)</h3><p>Todo uso deve observar a Lei nº 13.709/2018. Dados pessoais de estudantes e professores não podem treinar modelos de terceiros sem base legal.</p></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:56px">Os quatro pilares de intervenção do professor</h3>
+    <p style="color:var(--texto-suave)">A IA não anula a autoria docente: reconfigura o professor como <strong>curador pedagógico insubstituível</strong>.</p>
+    <div class="grade grade-4 pilares">
+      <div class="pilar"><h3>Diagnóstico e filtro pedagógico</h3><p>Avaliar a coerência das sugestões da IA frente ao PPP da instituição e à BNCC.</p></div>
+      <div class="pilar"><h3>Diferenciação e acessibilidade</h3><p>Adequar a complexidade das tarefas aos ritmos e às necessidades de inclusão de cada estudante.</p></div>
+      <div class="pilar"><h3>Contextualização cultural</h3><p>Inserir o “toque humano”, conectando conceitos à realidade local e às vivências dos estudantes.</p></div>
+      <div class="pilar"><h3>Curadoria crítica</h3><p>Verificar informações incorretas, combater vieses e mediar o debate com rigor ético.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÃO -->
+<section id="avaliacao">
+  <div class="container">
+    <div class="eyebrow">Capítulo 3 · Avaliação para a aprendizagem</div>
+    <h2>Três modalidades, um mesmo percurso</h2>
+    <p class="lead">A avaliação não é uma etapa isolada: acompanha todo o processo educativo para reorientá-lo quando preciso. Nesse percurso, a IA otimiza a construção de rubricas, gera questões diagnósticas e processa dados com agilidade — e o erro passa a ser matéria-prima do replanejamento, não punição.</p>
+    <div class="linha-tempo">
+      <div class="etapa">
+        <div class="marca"></div>
+        <div class="quando">No início</div>
+        <h3>Diagnóstica</h3>
+        <p style="color:var(--texto-suave);font-size:.95rem;margin:0">Identifica conhecimentos prévios e necessidades da turma.</p>
+        <ul><li>Mapas conceituais</li><li>Situações-problema</li><li>Questionários de sondagem</li></ul>
+      </div>
+      <div class="etapa">
+        <div class="marca"></div>
+        <div class="quando">Ao longo do processo</div>
+        <h3>Formativa</h3>
+        <p style="color:var(--texto-suave);font-size:.95rem;margin:0">Monitora o desenvolvimento e oferece feedbacks reguladores.</p>
+        <ul><li>Rubricas analíticas</li><li>Portfólios e diários de bordo</li><li>Autoavaliações</li></ul>
+      </div>
+      <div class="etapa">
+        <div class="marca"></div>
+        <div class="quando">Ao fim da etapa</div>
+        <h3>Somativa</h3>
+        <p style="color:var(--texto-suave);font-size:.95rem;margin:0">Sintetiza resultados e atesta a consolidação das competências.</p>
+        <ul><li>Provas estruturadas</li><li>Projetos integradores</li><li>Relatórios e sínteses autorais</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIBLIOTECA DE PROMPTS -->
+<section id="biblioteca" class="alt">
+  <div class="container">
+    <div class="eyebrow">Na prática</div>
+    <h2>Biblioteca de prompts da cartilha</h2>
+    <p class="lead">Copie, adapte e use. Os trechos entre <code>[colchetes]</code> são marcações: substitua pelo seu contexto e retire-os no texto final.</p>
+
+    <div class="filtros" role="group" aria-label="Filtrar prompts">
+      <button class="filtro" aria-pressed="true" data-filtro="todos">Todos</button>
+      <button class="filtro" aria-pressed="false" data-filtro="aula">Gestão da aula</button>
+      <button class="filtro" aria-pressed="false" data-filtro="avaliacao">Elaborar avaliações</button>
+      <button class="filtro" aria-pressed="false" data-filtro="inclusao">Inclusão</button>
+      <button class="filtro" aria-pressed="false" data-filtro="correcao">Correção</button>
+      <button class="filtro" aria-pressed="false" data-filtro="documentos">Documentos e atividades</button>
+    </div>
+
+    <div class="prompts" id="lista-prompts">
+
+      <article class="prompt" data-cat="aula">
+        <header><div><span class="tag">Gestão da aula</span><h3>Organizar uma aula de 50 minutos</h3></div><button class="copiar" type="button">Copiar</button></header>
+        <p class="descricao">Estrutura a aula em etapas claras.</p>
+        <pre>Organize uma aula de 50 minutos sobre [tema], para uma turma de [nível de ensino], dividindo-a em introdução, desenvolvimento, atividade e fechamento.</pre>
+      </article>
+
+      <article class="prompt" data-cat="aula">
+        <header><div><span class="tag">Gestão da aula</span><h3>Rotina de início de aula</h3></div><button class="copiar" type="button">Copiar</button></header>
+        <p class="descricao">Cria rotinas recorrentes para começar a aula com foco.</p>
+        <pre>Crie uma rotina de 10 minutos para o início de uma aula de [disciplina], incluindo revisão breve do conteúdo anterior e apresentação da atividade do dia.</pre>
+      </article>
+
+      <article class="prompt" data-cat="aula">
+        <header><div><span class="tag">Gestão da aula</span><h3>Distribuir o tempo das atividades</h3></div><button class="copiar" type="button">Copiar</button></header>
+        <p class="descricao">Apoia a gestão do tempo disponível em sala.</p>
+        <pre>Distribua as seguintes atividades em uma aula de 50 minutos: [listar atividades]. Indique o tempo aproximado para cada etapa.</pre>
+      </article>
+
+      <article class="prompt" data-cat="aula">
+        <header><div><span class="tag">Gestão da aula</span><h3>Guia de feedback colaborativo</h3></div><button class="copiar" type="button">Copiar</button></header>
+        <p class="descricao">Para o fechamento de atividades em grupo.</p>
+        <pre>Crie um guia de feedback colaborativo para ser respondido pelos pequenos grupos ao final de uma atividade em equipe na aula de [inserir disciplina]. O guia deve conter 3 perguntas rápidas focadas na autoavaliação do grupo: 1) Como dividimos o trabalho? 2) Qual foi a maior contribuição do grupo para o principal resultado? 3) O que precisamos melhorar na nossa colaboração?</pre>
+      </article>
+
+      <article class="prompt" data-cat="avaliacao">
+        <header><div><span class="tag">Elaborar avaliações</span><h3>Prova objetiva (múltipla escolha)</h3></div><button class="copiar" type="button">Copiar</button></header>
+        <p class="descricao">Gera prova com alternativas plausíveis e gabarito.</p>
+        <pre>[persona] Atue como um professor especialista elaborando uma avaliação.
+[ação] Com base exclusivamente nos documentos fornecidos [que reflitam o conteúdo do professor e também da BNCC], crie uma prova com 10 questões objetivas de múltipla escolha.
+O tema/assunto da prova é [Assunto, unidade, tópico etc.]
+Premissas:
+1. Cada questão deve ter 4 alternativas (de A a D), com apenas uma alternativa correta.
+2. As alternativas incorretas devem ser plausíveis, relacionadas ao tema e também justificadas.
+3. Utilizar somente imagens fornecidas nos documentos.
+4. Ao final da prova, forneça o gabarito no seguinte formato: 1:C, 2:B, 3:C…
+5. [público-alvo] O público-alvo são alunos do Ensino Médio técnico.
+6. [formato de saída (opcional)] O texto de resposta deve estar em formato [de texto puro, de editor de texto, de tabela para planilha, CSV, JSON, Markdown etc.].
+7. Insira uma quebra de linha após cada pergunta e alternativa.</pre>
+      </article>
+
+      <article class="prompt" data-cat="avaliacao">
+        <header><div><span class="tag">Elaborar avaliações</span><h3>Avaliação discursiva com rubrica</h3></div><button class="copiar" type="button">Copiar</button></header>
+        <p class="descricao">Questões analíticas + gabarito com critérios de 100%, parcial e 0%.</p>
+        <pre>[persona] Atue como um professor, elaborando uma avaliação discursiva.
+[ação] Com base exclusivamente nos documentos fornecidos [que reflitam o conteúdo do professor e também da BNCC], crie uma prova com [INSERIR NÚMERO] questões discursivas.
+O tema/assunto da prova é [Assunto, unidade, tópico etc.]
+Premissas:
+1. As questões devem exigir raciocínio analítico, interpretação de cenário ou aplicação prática, evitando perguntas de simples memorização (ex.: "O que é...").
+2. Utilize somente textos-base, estudos de caso ou imagens fornecidas nos documentos de referência.
+3. Após gerar as perguntas, crie um "Gabarito e Rubrica de Correção" detalhado para cada questão, que servirá de base para a correção posterior.
+4. Na rubrica, defina a "Resposta Ideal (100%)", descrevendo os argumentos e conceitos que o aluno deve apresentar para obter nota máxima.
+5. Na rubrica, defina os "Critérios para Acerto Parcial (50% a 75%)".
+6. Na rubrica, defina os "Critérios para Incorreto (0%)", indicando omissões graves ou erros que zeram a questão.
+7. Na rubrica, liste de 3 a 5 "Palavras-chave obrigatórias" que devem constar na resposta do aluno.
+8. [público-alvo] O público-alvo são alunos do [INSERIR PÚBLICO, ex: Ensino Médio técnico / Ensino Superior].
+9. [formato de saída (opcional)] O texto de resposta deve estar em formato [INSERIR FORMATO, ex: Markdown, texto puro, LaTeX etc.].
+10. Regras de formatação de saída:
+- Apresente primeiro o "Caderno de Questões" (apenas as perguntas, pronto para o aluno).
+- Insira uma linha divisória.
+- Apresente o "Gabarito do Professor", contendo as rubricas de avaliação estruturadas.
+- Insira uma quebra de linha dupla após cada pergunta e após cada bloco de critérios do gabarito.</pre>
+      </article>
+
+      <article class="prompt" data-cat="inclusao">
+        <header><div><span class="tag">Inclusão</span><h3>Adaptar prova para estudante com TDAH</h3></div><button class="copiar" type="button">Copiar</button></header>
+        <p class="descricao">Mantém conteúdo e exigência, muda a forma de apresentação (Lei nº 13.146/2015).</p>
+        <pre>[persona] Atue como um professor especialista em avaliações inclusivas.
+[ação] Possuo um aluno com laudo médico de TDAH. Preciso que você adapte as questões da prova fornecida, mantendo o conteúdo e o grau de exigência originais.
+Premissas:
+1. Torne os enunciados mais curtos e objetivos, eliminando informações acessórias que não sejam essenciais para a resolução.
+2. Reduza o número de alternativas de quatro para três em cada questão de múltipla escolha.
+3. Transforme as questões de interpretação textual em questões de Verdadeiro ou Falso com quatro proposições cada.
+4. Mantenha a mesma distribuição de temas e habilidades avaliadas na prova original.
+5. Ao final, apresente o gabarito com a justificativa de cada resposta.
+[público-alvo] Aluno do [INSERIR SÉRIE/NÍVEL] com laudo de TDAH.
+[formato de saída] O texto de resposta deve estar em formato [INSERIR FORMATO, ex: Markdown, texto puro etc.].</pre>
+      </article>
+
+      <article class="prompt" data-cat="inclusao">
+        <header><div><span class="tag">Inclusão</span><h3>Adaptar prova para estudante com baixa visão</h3></div><button class="copiar" type="button">Copiar</button></header>
+        <p class="descricao">Descrições textuais no lugar de imagens e formatação ampliada.</p>
+        <pre>[persona] Atue como um professor especialista em avaliações inclusivas e acessibilidade.
+[ação] Possuo um aluno com baixa visão. Preciso que você adapte a prova fornecida para atender às suas necessidades visuais, sem reduzir o conteúdo ou a complexidade das questões.
+Premissas:
+1. Reescreva todos os enunciados em frases curtas e diretas, evitando blocos longos de texto.
+2. Substitua qualquer imagem ou gráfico por uma descrição textual equivalente que permita ao aluno responder à questão sem depender do recurso visual.
+3. Indique no início da prova que o documento foi formatado para impressão em fonte ampliada (mínimo 18pt, fonte sem serifa).
+4. Evite o uso de tabelas complexas; se necessário, converta os dados em listas descritivas.
+5. Mantenha o mesmo nível de exigência e os mesmos temas da prova original.
+6. Ao final, apresente o gabarito completo.
+[público-alvo] Aluno do [INSERIR SÉRIE/NÍVEL] com baixa visão.
+[formato de saída] O texto de resposta deve estar em formato [INSERIR FORMATO, ex: Markdown, texto puro etc.].</pre>
+      </article>
+
+      <article class="prompt" data-cat="correcao">
+        <header><div><span class="tag">Correção</span><h3>Pré-correção de provas objetivas</h3></div><button class="copiar" type="button">Copiar</button></header>
+        <p class="descricao">Extrai respostas de fotos das folhas e cruza com o gabarito.</p>
+        <pre>[persona] Atue como um professor especialista e corretor automatizado de provas objetivas.
+1- As imagens fornecidas contêm as respostas de alunos para uma prova de [Inserir quantidade, ex: 10] questões de múltipla escolha.
+2- Identifique e extraia as respostas dos alunos, considerando estritamente as alternativas marcadas de caneta na cor [Inserir cor da caneta, ex: azul].
+3- Tabele as respostas extraídas, relacionando claramente o número da questão com a alternativa assinalada pelo aluno.
+4- Corrija as provas cruzando as alternativas do aluno com base no seguinte gabarito oficial: [Cole seu gabarito aqui, ex: 1:A, 2:C, 3:B, 4:D, 5:E].
+5- [formato de saída] Monte um relatório final apresentando uma tabela que mostre a quantidade total de acertos, a quantidade de erros e a Nota Final do aluno.
+6- Corrija todos os gabaritos fornecidos sem alucinar.
+7- Me retorne um relatório caso não entenda alguma resposta.</pre>
+      </article>
+
+      <article class="prompt" data-cat="correcao">
+        <header><div><span class="tag">Correção</span><h3>Pré-correção de provas dissertativas</h3></div><button class="copiar" type="button">Copiar</button></header>
+        <p class="descricao">Compara com a rubrica, sugere nota e gera feedback por questão.</p>
+        <pre>[persona] Atue como um professor especialista responsável por revisar as avaliações discursivas.
+1- Os arquivos/textos fornecidos contêm as respostas de um aluno para uma prova dissertativa de [Quantidade] questões.
+2- Transcreva/extraia as respostas completas redigidas pelo aluno e relacione cada uma à sua respectiva pergunta.
+3- Corrija cada resposta analisando a argumentação do aluno com base no seguinte Gabarito e Rubrica de Avaliação: [Cole aqui o seu gabarito contendo os critérios de 100%, 50%, 0% e as palavras-chave de cada questão].
+4- Avalie o grau de compreensão, a aplicação prática dos conceitos e a presença das palavras-chave, enquadrando a resposta do aluno na faixa de nota correspondente da rubrica.
+5- [formato de saída] Monte um relatório final de correção contendo uma tabela resumo com as colunas: Questão | Nota atribuída (0%, 50%, 75% ou 100%) | Status (Errou, Acerto Parcial, Acertou).
+Abaixo da tabela, um Feedback Detalhado por questão, justificando o motivo de qualquer desconto de nota com base nos critérios da rubrica.
+A Nota final do aluno.</pre>
+      </article>
+
+      <article class="prompt" data-cat="documentos">
+        <header><div><span class="tag">Documentos formais</span><h3>Plano de aula</h3></div><button class="copiar" type="button">Copiar</button></header>
+        <p class="descricao">Plano detalhado com objetivos, cronograma, avaliação e inclusão.</p>
+        <pre>[persona] Você é um professor especialista em Pedagogia e Metodologias ativas de ensino. Sua tarefa é criar um plano de aula detalhado, prático e bem estruturado com base nas informações [e arquivos fornecidos].
+
+Contexto da aula:
+1. Disciplina: [ex: História, Matemática, Português]
+2. Tema da aula: [ex: Fotossíntese, Equações]
+3. Público-alvo: [ex: 6º ano do Ensino Fundamental]
+4. Duração total: [ex: 50 minutos / 2 aulas de 45 min]
+5. Objetivo principal: [O que o aluno deve aprender]
+
+[Caso exista um arquivo anexado]
+1. Extraia as informações do arquivo em anexo.
+2. Não invente conceitos ou teorias que contradigam o conteúdo do documento anexado.
+3. Utilize o documento como base primária para a elaboração do passo a passo e das atividades.
+
+Saída: Divida nas seguintes seções:
+1. Objetivos de aprendizagem: (Use verbos de ação alinhados à BNCC).
+2. Materiais necessários: (Lista de recursos)
+3. Passo a passo da aula (Cronograma):
+- Introdução: (Como prender a atenção nos primeiros minutos).
+- Desenvolvimento: (Como apresentar o conteúdo).
+- Atividade: (Exercício individual ou em grupo).
+- Conclusão: (Revisão rápida dos pontos-chave).
+4. Avaliação: (Como verificar se os alunos aprenderam).
+5. Adaptação/inclusão: (Uma sugestão rápida para alunos com ritmos diferentes).
+
+Diretrizes de saída:
+1. Use uma linguagem clara, direta e acessível.
+2. Foque em práticas e dinâmicas (evite aulas apenas expositivas).</pre>
+      </article>
+
+      <article class="prompt" data-cat="documentos">
+        <header><div><span class="tag">Atividades diversas</span><h3>Caça-palavras ilustrado</h3></div><button class="copiar" type="button">Copiar</button></header>
+        <p class="descricao">Gera uma folha A4 pronta para imprimir (em ferramentas que criam imagens).</p>
+        <pre>Atue como um professor designer-gráfico.
+Crie caça-palavras sobre o Sistema solar, com 7 palavras escondidas.
+1- Inclua título e instrução curta.
+2- Use estilo visual educativo, colorido, com estudantes explorando o espaço.
+3- Deixe o jogo totalmente resolvível e adequado para alunos do Ensino Fundamental.
+4- As palavras escondidas devem ser respostas para as seguintes perguntas:
+qual o nome da estrela do Sistema solar?
+qual o nome do planeta que tem anéis na órbita?
+qual o nome do maior planeta do Sistema solar?
+qual o nome do planeta mais próximo do Sol?
+qual o nome do planeta mais distante do Sol?
+qual o nome do chamado "planeta vermelho"?
+que posição ocupa a Terra no Sistema solar?
+Saída: formato de folha A4</pre>
+      </article>
+    </div>
+
+    <div class="aviso" style="margin-top:28px" role="note">
+      <span aria-hidden="true">⚠</span>
+      <span><b>Revisão pedagógica é indispensável.</b> Valide se as questões exigem raciocínio analítico, verifique a precisão das informações e nunca considere notas sugeridas pela IA como definitivas sem a sua análise.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ANTI-PLÁGIO -->
+<section id="antiplagio">
+  <div class="container">
+    <div class="eyebrow">Capítulo 5 · Ferramentas anti-plágio</div>
+    <h2>Verificando a originalidade dos trabalhos</h2>
+    <p class="lead">Ferramentas anti-plágio dividem o texto em pequenas frases e termos-chave e os comparam com páginas da web, repositórios acadêmicos, livros digitais e artigos. Ao final, geram um relatório com a porcentagem de similaridade e o link das fontes.</p>
+    <div class="grade grade-2" style="margin-top:30px">
+      <div class="card ferramenta"><span class="tipo">Online · no navegador</span><h3>Plagium</h3><p>Permite colar o texto em uma área específica ou enviar arquivos. Após o processamento, exibe um relatório com as semelhanças encontradas.</p></div>
+      <div class="card ferramenta"><span class="tipo">Local · instalado no computador</span><h3>CopySpider</h3><p>Requer download. A interface permite anexar arquivos, definir parâmetros da análise e consultar o Índice de Semelhança (Si) no relatório final.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- USO RESPONSÁVEL -->
+<section id="uso-responsavel" class="alt">
+  <div class="container duas-colunas">
+    <div>
+      <div class="eyebrow">Uso responsável</div>
+      <h2>Assistência, supervisão e validação — não substituição</h2>
+      <p>Diferentes sistemas de IA podem apresentar resultados distintos para uma mesma tarefa. Por isso, nenhuma ferramenta deve ser considerada infalível ou neutra. A responsabilidade pedagógica, ética e legal pelas decisões avaliativas permanece com o professor.</p>
+    </div>
+    <ul class="checklist">
+      <li>Forneça à IA, no próprio prompt, os materiais de referência e critérios claros para a tarefa.</li>
+      <li>Oriente o sistema a indicar quando uma resposta não puder ser sustentada pelas informações fornecidas.</li>
+      <li>Revise questões e atividades geradas: precisão, ambiguidades, erros, vieses e pertinência aos objetivos.</li>
+      <li>A decisão final sobre correção, nota e feedback é sempre do professor.</li>
+      <li>Siga a LGPD: evite compartilhar dados pessoais desnecessários de estudantes em plataformas externas.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONSIDERAÇÕES FINAIS -->
+<section id="consideracoes">
+  <div class="container duas-colunas">
+    <div>
+      <div class="eyebrow">Capítulo 6 · Considerações finais</div>
+      <h2>Pensar sobre a IA e com a IA</h2>
+      <p><strong>Pensar sobre a IA</strong> é conhecer seu funcionamento, características, implicações, limites e fragilidades. <strong>Pensar com a IA</strong> é explorar suas potencialidades como recurso de apoio, sem transferir ao sistema as decisões próprias da atuação docente.</p>
+      <p>Inspirada em Rabardel (1995), a cartilha entende a IA como um artefato tecnológico que o professor se apropria e transforma em instrumento à medida que desenvolve modos próprios de utilização.</p>
+    </div>
+    <blockquote>
+      A ferramenta não determina a prática docente: são os professores que lhe atribuem significado, dentro dos processos de apropriação e de adaptação instrumental.
+      <footer>— Inteligência Artificial e Gestão da Sala de Aula, p. 37</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- DOWNLOAD + AUTORES -->
+<section id="baixar" class="alt" style="padding-top:40px">
+  <div class="container">
+    <div class="download">
+      <img src="img/capa.jpg" alt="" aria-hidden="true">
+      <div>
+        <h2>Baixe a cartilha completa</h2>
+        <p>Acesse os 6 capítulos na íntegra, com figuras de exemplos de cartões-resposta, prompts por disciplina (Língua Inglesa, Agronomia), palavras-cruzadas, plano de ensino e todas as referências.</p>
+        <div class="acoes" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:22px">
+          <a class="btn btn-primario" href="cartilha-ia-pratica-docente.pdf" download>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+            Baixar PDF (1,3 MB)
+          </a>
+          <a class="btn btn-secundario" href="cartilha-ia-pratica-docente.pdf" target="_blank" rel="noopener">Abrir no navegador</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:64px">
+      <div class="eyebrow">Autoria</div>
+      <h2>Quem escreveu</h2>
+      <div class="autores">
+        <span class="autor"><span class="ini">AL</span>Anelise Grünfeld de Luca</span>
+        <span class="autor"><span class="ini">KA</span>Kennedy Ferreira Araújo</span>
+        <span class="autor"><span class="ini">MT</span>Maico João Trombelli</span>
+        <span class="autor"><span class="ini">SR</span>Sandra Cristina Martini Rostirola</span>
+        <span class="autor"><span class="ini">IS</span>Isadora Alcântara Xavier da Silva</span>
+        <span class="autor"><span class="ini">JS</span>Jean Lucas Marques dos Santos</span>
+        <span class="autor"><span class="ini">RL</span>Rafael Lay</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="faixa" aria-hidden="true"></div>
+<footer class="site">
+  <div class="container">
+    <div><strong style="color:#fff">Instituto Federal Catarinense</strong><br>Inteligência Artificial e Gestão da Sala de Aula: Estratégias para a Prática Docente · 2026</div>
+    <a href="#inicio">Voltar ao topo ↑</a>
+  </div>
+</footer>
+
+<script>
+  // Menu mobile
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('menu');
+  toggle.addEventListener('click', () => {
+    const aberto = menu.classList.toggle('aberto');
+    toggle.setAttribute('aria-expanded', aberto);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('aberto'); toggle.setAttribute('aria-expanded', false);
+  }));
+
+  // Destaca os [marcadores] nos prompts
+  document.querySelectorAll('.prompt pre').forEach(pre => {
+    const texto = pre.textContent;
+    pre.dataset.original = texto;
+    pre.innerHTML = texto
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/\[[^\]]+\]/g, m => `<span class="ph">${m}</span>`);
+  });
+
+  // Copiar prompt
+  document.querySelectorAll('.copiar').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const texto = btn.closest('.prompt').querySelector('pre').dataset.original;
+      try {
+        await navigator.clipboard.writeText(texto);
+      } catch {
+        const t = document.createElement('textarea'); t.value = texto; document.body.appendChild(t);
+        t.select(); document.execCommand('copy'); t.remove();
+      }
+      btn.textContent = 'Copiado ✓'; btn.classList.add('ok');
+      setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('ok'); }, 1800);
+    });
+  });
+
+  // Filtros
+  const filtros = document.querySelectorAll('.filtro');
+  filtros.forEach(f => f.addEventListener('click', () => {
+    filtros.forEach(x => x.setAttribute('aria-pressed', x === f));
+    const cat = f.dataset.filtro;
+    document.querySelectorAll('.prompt').forEach(p => {
+      p.hidden = !(cat === 'todos' || p.dataset.cat === cat);
+    });
+  }));
+</script>
+</body>
+</html>
